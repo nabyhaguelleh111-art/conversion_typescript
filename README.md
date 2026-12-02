@@ -1,32 +1,65 @@
-# React + TypeScript + Vite
+# Conversion React vers TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Petit projet pédagogique de conversion d'un composant React (JavaScript) vers **TypeScript**, avec un thème **rose clair** et des images décoratives.
 
-Currently, two official plugins are available:
+## Aperçu
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+L'application affiche :
 
-## React Compiler
+- un titre de bienvenue ;
+- un composant `Greeting` typé avec une prop `name` ;
+- un composant `Counter` (composant de classe) avec un état typé et un bouton d'incrémentation.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies
 
-## Expanding the Oxlint configuration
+- [React](https://react.dev/) 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Installation
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+```bash
+npm install
+```
+
+## Scripts
+
+| Commande | Description |
+|---|---|
+| `npm run dev` | Lance le serveur de développement |
+| `npm run build` | Vérifie les types et génère le build de production |
+| `npm run lint` | Analyse le code avec Oxlint |
+| `npm run preview` | Prévisualise le build de production |
+
+## Structure du projet
+
+```
+src/
+├── assets/              # Images décoratives
+├── components/
+│   ├── Counter.tsx      # Compteur (composant de classe)
+│   └── Greeting.tsx     # Message de bienvenue (composant fonction)
+├── App.css              # Styles des composants
+├── App.tsx              # Composant racine
+├── index.css            # Thème global (palette rose)
+└── main.tsx             # Point d'entrée
+```
+
+## Personnalisation du thème
+
+Les couleurs sont centralisées dans les variables CSS de `src/index.css` :
+
+```css
+:root {
+  --pink-500: #e5679a;
+  --pink-600: #d1477f;
+  /* ... */
 }
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Modifiez ces variables pour adapter la teinte rose à votre goût.
+
+## Auteur
+
+Nabiha Guelleh
